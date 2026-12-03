@@ -4,7 +4,7 @@
 LOAN-LEVEL ANALYSIS OF THE BLACK-WHITE MORTGAGE DENIAL GAP
 ==============================================================================
 Delaware, 2018-2024.  Source: FFIEC HMDA Loan/Application Register.
-Run: 2026-10-18 20:12:37
+Run: 2026-12-03 17:46:06
 Folder: /Users/ridhungujja/Downloads/stem isef project
 
 
@@ -396,14 +396,6 @@ H1  adjusted gap > 0 (M8)                       1.44e-32            --       *
 
 
 ==============================================================================
-[13]  FIGURES
-==============================================================================
-  fig5_specification_curve.png   coefficient plot across specifications
-  fig6_denial_reasons.png
-  fig7_gap_by_year.png
-
-
-==============================================================================
 [14]  SUMMARY OF FORMAL HYPOTHESIS DECISIONS
 ==============================================================================
 Formal decisions at alpha = .05.
@@ -442,9 +434,7 @@ LIMITATIONS
 
 Files written to: /Users/ridhungujja/Downloads/stem isef project/loanlevel_output
   .DS_Store
-  fig5_specification_curve.png
-  fig6_denial_reasons.png
-  fig7_gap_by_year.png
+  figures
   loanlevel_output.txt
   table_denial_reasons.csv
   table_descriptives.csv
@@ -453,3 +443,4 @@ Files written to: /Users/ridhungujja/Downloads/stem isef project/loanlevel_outpu
   table_gap_by_year.csv
   table_logit.csv
   table_models.csv
+  tables

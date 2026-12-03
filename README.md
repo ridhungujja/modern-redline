@@ -245,12 +245,14 @@ without first rebuilding the panel from 178 MB of raw data:
 - `loanlevel_output/loanlevel_output.txt`, the full stage 2 transcript
 - `figures/*.png`, the seven figures
 
-### Two notes on provenance
+### A note on provenance
 
-The stage 1 outputs were regenerated. All four outputs of `run_analysis.py` were missing
-from the working folder when this repository was assembled, so step 2 was run again in
-order to produce them. Nothing was overwritten in the process, because all four files
-were absent beforehand. The regenerated result reproduces the published one:
+Both stages were run again when this repository was assembled, and both reproduced the
+published results.
+
+All four outputs of `run_analysis.py` were missing from the working folder, so step 2 was
+run again in order to produce them. Nothing was overwritten in the process, because all
+four files were absent beforehand. The regenerated result reproduces the published one:
 
 | Quantity                          | Regenerated | Paper       |
 | --------------------------------- | ----------- | ----------- |
@@ -261,15 +263,12 @@ were absent beforehand. The regenerated result reproduces the published one:
 | Range of *p* across specifications| .188 to .978| .188 to .978|
 | Minimum detectable effect         | 0.17077     | 0.171       |
 
-The committed stage 2 transcript was produced by an earlier revision of `loanlevel.py`.
-That revision contained a figure-drawing step, numbered 13, which has since been removed
-from the script, so the committed transcript carries a `[13] FIGURES` section that the
-current script will not emit, along with three log lines whose wording was later edited.
-The difference was confirmed to be confined to figure drawing and to prose, by comparing
-the current script against the earlier revision recovered from a dated backup. The seven
-`table_*.csv` files match the output structure of the current script, including the
-fourteen-row layout of `table_descriptives.csv`, and every value in them matches the
-published paper, so no model, filter, or statistic differs between the two revisions.
+Step 3 was then run again as well, because the stage 2 transcript on disk had been
+produced by an earlier revision of `loanlevel.py` that still contained a figure-drawing
+step. All seven `table_*.csv` files came back byte for byte identical to the versions
+they replaced, and the transcript committed here is therefore the one the current script
+produces, rather than an older one carrying a section the script no longer emits. Across
+the whole of stage 2, no model, filter, or statistic changed.
 
 ---
 
