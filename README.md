@@ -13,6 +13,11 @@ This repository contains the code and the derived outputs. The manuscript itself
 posted on SSRN rather than here, so that there is one canonical location for the paper
 and one for the code.
 
+A step-by-step walkthrough is in **[REPLICATION.md](REPLICATION.md)**, which covers
+inspecting the committed results without downloading anything, setting up the
+environment, obtaining the raw registers, running each of the four steps, and confirming
+through git that a re-run reproduces the published numbers.
+
 ---
 
 ## What the study found
@@ -196,7 +201,8 @@ not matter.
 
 There are four scripts, which are run from the repository root in the following order.
 Each one writes its results to disk, so the analysis regenerates from the raw files
-without any manual steps in between.
+without any manual steps in between. [REPLICATION.md](REPLICATION.md) takes each step in
+turn and describes what to look at once it has run.
 
 ```bash
 python3 -m venv hmda_env
