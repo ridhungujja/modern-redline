@@ -1,0 +1,455 @@
+
+
+==============================================================================
+LOAN-LEVEL ANALYSIS OF THE BLACK-WHITE MORTGAGE DENIAL GAP
+==============================================================================
+Delaware, 2018-2024.  Source: FFIEC HMDA Loan/Application Register.
+Run: 2026-10-18 20:12:37
+Folder: /Users/ridhungujja/Downloads/stem isef project
+
+
+==============================================================================
+[1]  LOAD AND COLUMN AUDIT
+==============================================================================
+Found 7 CSV files:
+  2018.csv                        21.0 MB
+  2019.csv                        24.2 MB
+  2020.csv                        34.7 MB
+  2021.csv                        39.4 MB
+  2022.csv                        23.7 MB
+  2023.csv                        16.9 MB
+  2024.csv                        18.6 MB
+
+Combined raw rows: 464,579
+
+Columns requested but absent, by year:
+  2018: combined_loan_to_value_ratio
+  2019: combined_loan_to_value_ratio
+  2020: combined_loan_to_value_ratio
+  2021: combined_loan_to_value_ratio
+  2022: combined_loan_to_value_ratio
+  2023: combined_loan_to_value_ratio
+  2024: combined_loan_to_value_ratio
+
+  Models depending on an absent column are reported as skipped
+  rather than silently dropped.
+
+
+==============================================================================
+[2]  SAMPLE CONSTRUCTION -- FILTER LADDER
+==============================================================================
+Record counts at each filtering step.
+
+Step                                                      Remaining    Dropped
+------------------------------------------------------------------------------
+0. Raw HMDA records, Delaware, 2018-2024                    464,579           
+1. Home purchase only (loan_purpose = 1)                    212,410   -252,169
+2. Single-family 1-4 unit site-built                        212,125       -285
+3. Owner-occupant / principal residence (occupancy = 1)     179,166    -32,959
+4. Exclude reverse mortgages                                179,088        -78
+5. Exclude open-end lines of credit                         176,585     -2,503
+6. Decisioned applications only (action 1, 2, or 3)         112,374    -64,211
+7. Has a census tract                                       110,845     -1,529
+
+   Race categories present before filtering (top 8):
+     White                                      66,590
+     Black or African American                  21,485
+     Race Not Available                         14,099
+     Asian                                      5,463
+     Joint                                      2,249
+     American Indian or Alaska Native           387
+     2 or more minority races                   369
+     Native Hawaiian or Other Pacific Islander  194
+
+Step                                                      Remaining    Dropped
+8. Applicant race is Black or White (single-race only)       88,075    -22,770
+9. Non-Hispanic (ethnicity held constant)                    77,953    -10,122
+10. Income reported and positive                             76,921     -1,032
+11. Loan amount reported and positive                        76,921         -0
+
+FINAL ANALYSIS SAMPLE: 76,921 applications
+
+
+==============================================================================
+[3]  VARIABLE CONSTRUCTION
+==============================================================================
+Outcome:   denied = 1 if action_taken == 3, else 0
+Treatment: black  = 1 if derived_race == 'Black or African American'
+
+Control blocks:
+  A  borrower financials  log_income, log_loan, lti, ltv (+missing), dti bins
+  B  loan & applicant     loan type, lien, preapproval, age, sex,
+                          co-applicant, units, construction, business purpose
+  C  neighborhood traits  tract minority %, tract/MSA income %, housing age
+  D  year fixed effects
+  E  census tract fixed effects  (absorbs block C and all time-invariant
+                                  tract characteristics)
+  F  lender fixed effects (LEI)  (within-institution comparison)
+
+Excluded as controls: interest_rate, rate_spread, total_loan_costs,
+loan_term, and other fields populated only for originated loans.
+Conditioning on them would constitute conditioning on the outcome.
+
+
+==============================================================================
+[4]  DESCRIPTIVE STATISTICS BY APPLICANT RACE
+==============================================================================
+                                                     Black             White
+------------------------------------------------------------------------------
+Applications                                        19,496            57,425
+Denied                                               3,298             5,009
+Denial rate                                         0.1692            0.0872
+------------------------------------------------------------------------------
+Median applicant income ($000)                        71.0              83.0
+Median loan amount ($)                              255000            255000
+Median loan-to-income ratio                           3.56              3.07
+Median loan-to-value ratio (%)                        96.5              91.4
+Share with a co-applicant                            0.255             0.448
+Tract minority population (%)                         41.7              26.5
+Tract income as % of MSA                              98.1             105.0
+------------------------------------------------------------------------------
+
+The two groups differ on several of these measures, motivating the
+adjusted models that follow.
+
+Loan type composition (row % within race):
+                Conventional           FHA            VA      USDA/RHS
+Black                   41.1          44.0          11.8           3.1
+White                   70.3          17.1           9.1           3.5
+
+
+==============================================================================
+[5]  RAW DISPARITY -- CHI-SQUARE TEST OF INDEPENDENCE
+==============================================================================
+H0: denial is independent of applicant race.
+
+chi2 = 1013.49   df = 1   p = 2.096e-222   N = 76,921
+Cramer's V = 0.1148
+
+Black denial rate  = 0.1692
+White denial rate  = 0.0872
+Raw gap            = +0.0819  (+8.19 percentage points)
+95% CI for the gap = [+0.0762, +0.0877]
+Relative risk      = 1.939 x
+
+DECISION: REJECT the null hypothesis (p < .05)
+
+
+==============================================================================
+[6]  HIERARCHICAL LINEAR PROBABILITY MODELS
+==============================================================================
+Each model adds one control block. The coefficient on `black` is the
+Black-white denial gap in percentage points, holding that block constant.
+Standard errors are clustered by census tract throughout.
+
+A linear probability model is used so the coefficient is expressed in
+percentage points, the unit in which the hypothesis is stated, and so
+estimates remain comparable across specifications. Logit odds ratios
+are reported in section [8] as a functional-form robustness check.
+
+M1  Race only (raw gap)
+  n = 76,921 applications   clusters (tracts) = 297   parameters = 2
+  Black-white gap = +8.194 pp   SE = 0.658 pp   t = +12.44   p = 1.527e-35
+  95% CI = [+6.903, +9.484] pp
+  within R2 = 0.0132
+  --> REJECT null (p < .05)
+
+M2  + year fixed effects
+  n = 76,921 applications   clusters (tracts) = 297   parameters = 8
+  Black-white gap = +8.176 pp   SE = 0.646 pp   t = +12.66   p = 9.537e-37
+  95% CI = [+6.911, +9.442] pp
+  within R2 = 0.0140
+  --> REJECT null (p < .05)
+
+M3  + borrower financials (block A)
+  n = 76,921 applications   clusters (tracts) = 297   parameters = 21
+  Black-white gap = +3.495 pp   SE = 0.426 pp   t = +8.20   p = 2.341e-16
+  95% CI = [+2.660, +4.329] pp
+  within R2 = 0.2594
+  --> REJECT null (p < .05)
+
+M4  + loan and applicant characteristics (block B)
+  n = 76,921 applications   clusters (tracts) = 297   parameters = 43
+  Black-white gap = +4.481 pp   SE = 0.419 pp   t = +10.71   p = 9.539e-27
+  95% CI = [+3.660, +5.301] pp
+  within R2 = 0.2988
+  --> REJECT null (p < .05)
+
+M5  + neighborhood characteristics (block C)
+  n = 76,921 applications   clusters (tracts) = 297   parameters = 46
+  Black-white gap = +5.067 pp   SE = 0.443 pp   t = +11.43   p = 2.986e-30
+  95% CI = [+4.198, +5.936] pp
+  within R2 = 0.3002
+  --> REJECT null (p < .05)
+
+------------------------------------------------------------------------------
+M6 replaces measured neighborhood traits with census tract fixed
+effects, restricting comparison to applicants within the same tract.
+Time-invariant neighborhood characteristics -- housing stock, appraisal
+norms, local economic conditions, and unobserved factors -- are
+differenced out.
+------------------------------------------------------------------------------
+
+M6  + CENSUS TRACT fixed effects
+  n = 76,921 applications   clusters (tracts) = 297   parameters = 339
+  Black-white gap = +5.166 pp   SE = 0.428 pp   t = +12.06   p = 1.679e-33
+  95% CI = [+4.326, +6.005] pp
+  within R2 = 0.2727
+  --> REJECT null (p < .05)
+
+------------------------------------------------------------------------------
+M7/M8 add LENDER fixed effects (HMDA legal entity identifier).
+Restricted to lenders with at least 25 applications in the sample:
+  lenders in sample:      580
+  lenders with n >= 25:   197
+  applications retained:  74,921 of 76,921 (97.4%)
+
+M8 restricts comparison to applicants at the same institution, in the
+same tract and year, with comparable income, loan size, loan-to-value
+and debt-to-income band. A gap surviving this specification cannot be
+attributed to applicant sorting across lenders.
+------------------------------------------------------------------------------
+
+M7  + LENDER fixed effects (tract traits kept)
+  n = 74,921 applications   clusters (tracts) = 297   parameters = 242
+  Black-white gap = +4.178 pp   SE = 0.357 pp   t = +11.69   p = 1.482e-31
+  95% CI = [+3.477, +4.879] pp
+  within R2 = 0.1780
+  --> REJECT null (p < .05)
+
+M8  + LENDER and CENSUS TRACT fixed effects
+  n = 74,921 applications   clusters (tracts) = 297   parameters = 535
+  Black-white gap = +4.260 pp   SE = 0.358 pp   t = +11.88   p = 1.44e-32
+  95% CI = [+3.557, +4.962] pp
+  within R2 = 0.1744
+  --> REJECT null (p < .05)
+
+
+==============================================================================
+[7]  DECOMPOSITION -- HOW MUCH OF THE RAW GAP DO CONTROLS EXPLAIN?
+==============================================================================
+Raw gap (M1) = +8.194 percentage points. For each model:
+  explained % = (raw gap - adjusted gap) / raw gap x 100
+
+Model                                            Gap (pp)  Explained           p   sig
+------------------------------------------------------------------------------
+M1  Race only (raw gap)                            +8.194       0.0%   1.527e-35   ***
+M2  + year fixed effects                           +8.176       0.2%   9.537e-37   ***
+M3  + borrower financials (block A)                +3.495      57.4%   2.341e-16   ***
+M4  + loan and applicant characteristics (bloc     +4.481      45.3%   9.539e-27   ***
+M5  + neighborhood characteristics (block C)       +5.067      38.2%   2.986e-30   ***
+M6  + CENSUS TRACT fixed effects                   +5.166      37.0%   1.679e-33   ***
+M7  + LENDER fixed effects (tract traits kept)     +4.178      49.0%   1.482e-31   ***
+M8  + LENDER and CENSUS TRACT fixed effects        +4.260      48.0%    1.44e-32   ***
+------------------------------------------------------------------------------
+
+SUMMARY
+  Raw gap:                        +8.19 pp
+  Fully adjusted gap (M8):  +4.26 pp
+  Share of the raw gap explained by everything HMDA observes: 48.0%
+  Share remaining unexplained:                                52.0%
+
+  H1: REJECT the null. A Black-white denial gap of +4.26 pp remains
+      after controlling for income, loan size, loan-to-value,
+      debt-to-income, loan type, applicant age and sex, co-applicant
+      status, year, census tract, and lender.
+
+  Credit score is unobserved in public HMDA. The unexplained residual
+  is an upper bound on differential treatment, not a measure of it.
+
+
+==============================================================================
+[8]  LOGISTIC REGRESSION ROBUSTNESS CHECK (ODDS RATIOS)
+==============================================================================
+Linear probability models can yield fitted values outside [0, 1];
+logit cannot. Agreement between the two on sign and significance
+indicates the result is not an artifact of the linear functional form.
+
+L1  Race only
+  n = 76,921   log-likelihood = -25864.1   pseudo-R2 = 0.0177
+  beta(black) = +0.7564   SE = 0.0505   p = 1.238e-50
+  ODDS RATIO  = 2.131   95% CI = [1.930, 2.352]
+  Average marginal effect = +8.19 percentage points
+  --> REJECT null
+
+L2  Full controls + year + tract traits
+  n = 76,921   log-likelihood = -18328.2   pseudo-R2 = 0.3039
+  beta(black) = +0.6362   SE = 0.0515   p = 4.809e-35
+  ODDS RATIO  = 1.889   95% CI = [1.708, 2.090]
+  Average marginal effect = +4.56 percentage points
+  --> REJECT null
+
+
+==============================================================================
+[9]  H2 -- DID THE ADJUSTED GAP WIDEN FROM 2018 TO 2024?
+==============================================================================
+Tract-year aggregates showed the raw gap widening from 5.7 to 8.8
+percentage points, though a tract fixed-effects version of that trend
+was not significant, suggesting a compositional change. The test below
+interacts race with a linear year term inside the tract fixed-effects
+model with the full control set.
+
+H0: the adjusted Black-white gap does not change with year.
+  n = 76,921   clusters = 297
+  Gap at the sample mean year = +5.157 pp  (SE 0.424)
+  Change in gap per year      = +0.1296 pp  (SE 0.1769)   t = +0.73   p = 0.4639
+  Implied change over 6 years = +0.778 pp
+  --> FAIL TO REJECT null: no detectable trend in the adjusted gap
+
+Adjusted gap by year (separate tract-FE model each year):
+Year        Raw (pp)    Adj (pp)          SE         n
+------------------------------------------------------------------------------
+2018            8.20        6.01        1.04    10,684
+2019            7.95        5.38        0.83    11,439
+2020            6.17        3.08        0.71    13,071
+2021            5.96        3.69        0.72    13,589
+2022            8.81        4.79        0.87    11,230
+2023           11.15        6.19        0.94     8,526
+2024           10.92        7.86        1.28     8,382
+------------------------------------------------------------------------------
+
+
+==============================================================================
+[10]  H3 -- DOES INVESTOR ACTIVITY MODERATE THE RACIAL GAP?
+==============================================================================
+Tract-year aggregates found no association between investor share and
+the level of owner-occupant denial. The test below asks instead whether
+investor share moderates the disparity between Black and White
+applicants, estimated at the application level.
+
+Investor share is reconstructed from the loan-level records prior to
+any race filtering, so it reflects all applications in the tract-year
+rather than the modelled subsample.
+
+Investor share rebuilt for 1,634 tract-years.
+Matched to 76,921 of 76,921 applications (100.0%).
+
+H0: the adjusted racial gap does not vary with tract investor share.
+  n = 76,921   clusters = 297
+  Gap at mean investor share   = +5.152 pp  (SE 0.425)
+  Interaction (gap per 1.0 of investor share) = -4.928 pp (SE 5.751)
+  Per 10-point rise in investor share:        -0.493 pp
+  t = -0.86   p = 0.3915
+  --> FAIL TO REJECT null: no detectable moderation
+
+POWER: with SE = 5.751 pp, this design has 80% power to detect a
+moderation of about 1.610 pp per 10-point rise in investor share.
+The observed estimate is -0.493 pp.
+The null is therefore informative, excluding moderation larger than
+approximately 1.61 pp per 10 points rather than merely failing to
+detect one.
+
+Adjusted racial gap by investor-share tercile:
+  tercile cutpoints: 0.0197 and 0.0465
+
+Tercile       Raw gap (pp)  Adj gap (pp)          SE         n
+------------------------------------------------------------------------------
+Low                   7.79          4.58        0.72    25,654
+Medium                9.70          6.31        0.75    25,656
+High                  7.36          4.74        0.56    25,611
+------------------------------------------------------------------------------
+
+
+==============================================================================
+[11]  H4 -- STATED REASONS FOR DENIAL, BY APPLICANT RACE
+==============================================================================
+Primary denial reason, among denied applications with a reason coded.
+Reasons 10 ('not applicable') and 1111 ('exempt') are excluded.
+  denied applications: 8,307   with a usable reason: 8,152
+
+Primary reason given           White n  White %   Black n  Black %
+------------------------------------------------------------------------------
+Debt-to-income ratio             1,490     30.5     1,136     34.8
+Employment history                 121      2.5        96      2.9
+Credit history                   1,363     27.9       939     28.8
+Collateral                         601     12.3       200      6.1
+Insufficient cash                  198      4.0       199      6.1
+Unverifiable information           330      6.7       218      6.7
+Application incomplete             396      8.1       175      5.4
+Mortgage insurance denied            3      0.1         1      0.0
+Other                              387      7.9       299      9.2
+------------------------------------------------------------------------------
+TOTAL                            4,889    100.0     3,263    100.0
+
+H0: the distribution of stated denial reasons is independent of race.
+  chi2 = 131.06   df = 8   p = 1.708e-24   N = 8,152
+  Cramer's V = 0.1268
+  --> REJECT null: reasons differ by race
+
+
+==============================================================================
+[12]  MULTIPLE COMPARISON CORRECTION
+==============================================================================
+H1 is a single pre-specified primary test and is reported uncorrected.
+H2, H3 and H4 form a pre-specified family of three secondary tests.
+Holm-Bonferroni correction is applied to that family.
+
+Test                                               raw p        Holm p     sig
+------------------------------------------------------------------------------
+H2  adjusted gap trends with year                 0.4639         0.783    n.s.
+H3  gap moderated by investor share               0.3915         0.783    n.s.
+H4  denial reasons differ by race              1.708e-24     5.125e-24       *
+------------------------------------------------------------------------------
+
+Primary test, uncorrected:
+H1  adjusted gap > 0 (M8)                       1.44e-32            --       *
+
+
+==============================================================================
+[13]  FIGURES
+==============================================================================
+  fig5_specification_curve.png   coefficient plot across specifications
+  fig6_denial_reasons.png
+  fig7_gap_by_year.png
+
+
+==============================================================================
+[14]  SUMMARY OF FORMAL HYPOTHESIS DECISIONS
+==============================================================================
+Formal decisions at alpha = .05.
+
+Sample: 76,921 owner-occupant single-family home-purchase applications,
+Delaware census tracts, 2018-2024, non-Hispanic Black or White applicants.
+
+      Hypothesis                                                     p Decision
+------------------------------------------------------------------------------
+H0-A  Denial independent of race (unadjusted)               2.096e-222   REJECT
+H1    No adjusted Black-white gap (M8)                        1.44e-32   REJECT
+H2    Adjusted gap does not trend with year                     0.4639     FAIL
+H3    Gap not moderated by investor share                       0.3915     FAIL
+H4    Denial reasons independent of race                     1.708e-24   REJECT
+------------------------------------------------------------------------------
+REJECT = reject the null hypothesis at alpha = .05
+FAIL   = fail to reject the null hypothesis at alpha = .05
+
+Key effect sizes:
+  Unadjusted gap          +8.19 pp   (relative risk 1.94x)
+  Fully adjusted gap      +4.26 pp   95% CI [+3.56, +4.96]
+  Share of gap explained  48.0%
+  Adjusted odds ratio     1.89     95% CI [1.71, 2.09]
+
+LIMITATIONS
+  1. Public HMDA contains no credit score. The unexplained gap is an
+     upper bound on differential treatment, not a measurement of it.
+  2. Census tract boundaries changed between 2021 and 2022. Tract fixed
+     effects are therefore within-boundary-definition, not a single
+     continuous geography across the whole period.
+  3. Denial is a lender decision conditional on applying. Applicants
+     discouraged from applying at all are not observed.
+  4. HMDA debt-to-income and loan-to-value are reported in bands and
+     are exempt for some small institutions; those are modelled as
+     their own categories rather than dropped.
+
+Files written to: /Users/ridhungujja/Downloads/stem isef project/loanlevel_output
+  .DS_Store
+  fig5_specification_curve.png
+  fig6_denial_reasons.png
+  fig7_gap_by_year.png
+  loanlevel_output.txt
+  table_denial_reasons.csv
+  table_descriptives.csv
+  table_filter_ladder.csv
+  table_gap_by_tercile.csv
+  table_gap_by_year.csv
+  table_logit.csv
+  table_models.csv

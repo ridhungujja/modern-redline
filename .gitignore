@@ -1,0 +1,46 @@
+# ===========================================================================
+# Raw HMDA data. Public, freely redownloadable, ~178 MB across 7 files.
+# Never commit. README.md documents how to obtain these and what to name them.
+# ===========================================================================
+/20[0-9][0-9].csv
+/state_DE*.csv
+/hmda_DE_*.csv
+/*DE*20[0-9][0-9]*.csv
+
+# Virtual environment (392 MB). Recreate from requirements.txt.
+hmda_env/
+
+# ===========================================================================
+# The paper is NOT part of this repository.
+# It lives on SSRN; SSRN links here. One canonical home for the manuscript,
+# one for the code, so nobody has to wonder which version they are reading.
+# ===========================================================================
+/paper/
+/drafts/
+*.pdf
+*.docx
+
+# Superseded scripts, old outputs and working notes. Kept on disk, out of git.
+/archive/
+
+# Local working map of the folder, written for the author, not for cloners.
+/FOLDER.md
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# macOS metadata
+.DS_Store
+
+# ===========================================================================
+# Superseded output sets that live INSIDE pipeline output directories.
+# Left in place on purpose: hmda_output/ and loanlevel_output/ must not be
+# restructured, because the scripts resolve these paths relative to the
+# working directory. Nothing in the current pipeline writes or reads them.
+# ===========================================================================
+/hmda_output/tract_figures/
+/hmda_output/panel_sample.csv
+/hmda_output/filtering_log.txt
+/loanlevel_output/figures/
+/loanlevel_output/tables/

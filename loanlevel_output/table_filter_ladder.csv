@@ -1,0 +1,13 @@
+step,remaining,dropped
+0. Raw HMDA records,464579,0
+1. Home purchase only (loan_purpose = 1),212410,252169
+2. Single-family 1-4 unit site-built,212125,285
+3. Owner-occupant / principal residence (occupancy = 1),179166,32959
+4. Exclude reverse mortgages,179088,78
+5. Exclude open-end lines of credit,176585,2503
+"6. Decisioned applications only (action 1, 2, or 3)",112374,64211
+7. Has a census tract,110845,1529
+8. Applicant race is Black or White (single-race only),88075,22770
+9. Non-Hispanic (ethnicity held constant),77953,10122
+10. Income reported and positive,76921,1032
+11. Loan amount reported and positive,76921,0

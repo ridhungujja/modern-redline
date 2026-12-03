@@ -1,0 +1,16 @@
+# Pinned to the versions actually installed in hmda_env/ and used to produce
+# the committed outputs. Generated from `./hmda_env/bin/python -m pip freeze`,
+# filtered to the packages the four pipeline scripts import directly.
+#
+# Python 3.14.6
+#
+# Transitive dependencies (contourpy, cycler, fonttools, kiwisolver, packaging,
+# patsy, pillow, pyparsing, python-dateutil, six, formulaic, interface_meta,
+# narwhals, wrapt, typing_extensions) are resolved by pip and deliberately
+# not pinned here.
+
+matplotlib==3.11.2
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+statsmodels==0.15.0
