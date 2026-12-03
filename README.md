@@ -1,42 +1,57 @@
 # The Modern Redline
 
-Replication code for a two-stage econometric study of mortgage lending in Delaware,
-2018-2024, using the FFIEC Home Mortgage Disclosure Act (HMDA) Loan/Application
-Register.
+Replication code and derived outputs for a two-stage study of mortgage lending in
+Delaware between 2018 and 2024, using the Federal Financial Institutions Examination
+Council (FFIEC) Home Mortgage Disclosure Act (HMDA) Loan/Application Register.
 
 **Author:** Ridhun Gujja, Charter School of Wilmington
 
 **Paper:** [SSRN working paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=PLACEHOLDER)
 `<- replace PLACEHOLDER with the SSRN abstract ID once the posting is live`
 
-This repository holds the code and the derived outputs only. The manuscript lives on
-SSRN, so there is one canonical location for the paper and one for the code.
+This repository contains the code and the derived outputs. The manuscript itself is
+posted on SSRN rather than here, so that there is one canonical location for the paper
+and one for the code.
 
 ---
 
 ## What the study found
 
-### Stage 1 - tract level (the primary hypothesis)
+### Stage 1, at the tract level
 
-Loan-level records are aggregated to a census tract-by-year panel of **1,634
-tract-years across 307 tracts**. The question: does a higher *investor share* of home
-purchase applications in a neighborhood predict a higher *owner-occupant denial rate*?
+During stage 1, loan-level records were aggregated by census tract and year, producing
+a panel of 1,634 tract-year observations. The question asked at this level was whether a
+higher investor share of home purchase applications within a neighborhood was associated
+with a higher denial rate among owner-occupant applicants in that same neighborhood.
 
-The primary specification estimates on 1,614 of those tract-years across 293 tracts,
-after dropping rows with incomplete covariates.
+No such association was found. The estimated coefficient on investor share was +0.032,
+with a standard error of 0.061 and a *p*-value of .600. This relationship was checked
+again across twelve specifications, which varied the lag structure, the minimum
+application count, the minimum investor count, the weighting scheme, and the census
+boundary vintage, and all of them yielded the same non-result, with *p*-values ranging
+between .188 and .978.
 
-**No association.** Beta = +0.032 (SE = 0.061), *p* = .600. Twelve specifications
-varying lag structure, minimum application count, minimum investor count, weighting
-and census boundary vintage give *p* from .188 to .978.
+A non-significant result could arise either because the effect is truly not there, or
+because the study lacked sufficient power to detect it. To differentiate between the two,
+a power calculation was performed. At 80% power the minimum detectable effect was 0.171,
+about five times larger than the estimated effect size of 0.032. The study was therefore
+well powered to detect an effect much larger than the one measured, and while a large
+effect can be ruled out, a very small effect still cannot be ruled out.
 
-The minimum detectable effect at 80% power is 0.171, roughly five times the observed
-estimate. The null is therefore **informative** rather than underpowered: it rules out
-large effects instead of merely failing to find one.
+Census tract boundaries changed between 2021 and 2022, following the 2020 national
+census, so a vintage indicator was recorded for each observation and lagged variables
+were suppressed across the boundary change, so that each tract's geographical area
+remained identical within a vintage. The committed panel therefore contains 307 distinct
+census tract codes in total, of which 226 appear in the 2010-vintage years from 2018 to
+2021 and 256 appear in the 2020-vintage years from 2022 to 2024, with 175 codes common
+to both. The primary specification is estimated on 1,614 of the 1,634 tract-years, across
+293 tracts, once observations with incomplete covariates are dropped.
 
-### Stage 2 - application level (what the data did show)
+### Stage 2, at the application level
 
-The same records rebuilt at the application level, 76,921 applications after an
-eleven-step filter ladder, show a large racial disparity in denial.
+The same records were then analyzed at the application level, where 76,921 applications
+remained after an eleven-step filter ladder. At this level, a large racial disparity in
+denial was present.
 
 |               | Black  | White  |
 | ------------- | ------ | ------ |
@@ -44,194 +59,225 @@ eleven-step filter ladder, show a large racial disparity in denial.
 | Denied        | 3,298  | 5,009  |
 | Denial rate   | 16.92% | 8.72%  |
 
-Unadjusted gap 8.19 pp, 95% CI [7.62, 8.77], relative risk 1.94.
-Chi-square(1, *N* = 76,921) = 1,014.34, Cramer's *V* = 0.115 (Yates-corrected
-1,013.49).
+The unadjusted gap was 8.19 percentage points, with a 95% confidence interval of
+[7.62, 8.77] and a relative risk of 1.94. A chi-square test of independence on denial
+status by applicant race returned chi-square(1, *N* = 76,921) = 1,014.34 with Cramer's
+*V* = 0.115, and 1,013.49 under the Yates correction.
 
-Eight hierarchical linear probability models, standard errors clustered by census
-tract (297 clusters):
+Eight hierarchical linear probability models were then estimated, with standard errors
+clustered by census tract, which gives 297 clusters.
 
-| Model | Controls added                          | Gap (pp) | SE   |
-| ----- | --------------------------------------- | -------- | ---- |
-| M1    | Race only                               | +8.19    | 0.66 |
-| M2    | + Year fixed effects                    | +8.18    | 0.65 |
-| M3    | + Income, loan size, LTV, DTI           | +3.49    | 0.43 |
-| M4    | + Loan type, age, sex, co-applicant     | +4.48    | 0.42 |
-| M5    | + Tract characteristics                 | +5.07    | 0.44 |
-| M6    | + Census tract fixed effects            | +5.17    | 0.43 |
-| M7    | + Lender fixed effects                  | +4.18    | 0.36 |
-| M8    | + Lender and census tract fixed effects | +4.26    | 0.36 |
+| Model | Controls added                                  | Gap (pp) | SE   |
+| ----- | ----------------------------------------------- | -------- | ---- |
+| M1    | Race only                                       | +8.19    | 0.66 |
+| M2    | Year fixed effects                              | +8.18    | 0.65 |
+| M3    | Income, loan size, loan-to-value, debt-to-income| +3.49    | 0.43 |
+| M4    | Loan type, age, sex, co-applicant               | +4.48    | 0.42 |
+| M5    | Tract characteristics                           | +5.07    | 0.44 |
+| M6    | Census tract fixed effects                      | +5.17    | 0.43 |
+| M7    | Lender fixed effects                            | +4.18    | 0.36 |
+| M8    | Lender and census tract fixed effects           | +4.26    | 0.36 |
 
-All *p* < .001. *n* = 76,921 for M1-M6; *n* = 74,921 for M7-M8, which restrict to
-lenders with at least 25 applications. Observable characteristics explain 48% of the
-unadjusted gap. Logistic robustness: unadjusted OR 2.13 [1.93, 2.35], adjusted OR
-1.89 [1.71, 2.09].
+Every one of these gaps was significant at *p* < .001. The sample was 76,921
+applications for M1 through M6, and 74,921 for M7 and M8, which restrict the data to
+lenders with at least 25 applications. Observable characteristics, including income,
+loan size, loan-to-value, debt-to-income, loan type, age, sex, co-applicant status, the
+year, the census tract, and the institution, explained 48% of the raw gap. Yet a gap of
+4.26 percentage points remained, and this gap persisted even when applicants at the same
+institution and in the same census tract were compared. A logistic specification,
+estimated as a robustness check, returned an unadjusted odds ratio of 2.13 [1.93, 2.35]
+and an adjusted odds ratio of 1.89 [1.71, 2.09].
 
-> **Caveat, stated throughout the paper.** Public HMDA contains **no credit score**.
-> The residual gap is therefore an **upper bound** on differential treatment, not a
-> measurement of it. Any reading of these models has to carry that qualification.
+### The limitation that governs how stage 2 should be read
+
+Credit score is not observed, because public HMDA data does not include credit score or
+credit history, which are among the strongest legitimate predictors of denial. This is
+the single most important limitation of the study. The 4.26-point residual is therefore
+an upper bound on differential treatment, and it cannot be interpreted as a measurement
+of discrimination. To the extent that Black and White applicants in this sample have
+different credit histories, part of the residual gap would be attributable to a variable
+this dataset does not contain.
 
 ### Secondary tests
 
-A pre-specified family of three, Holm-Bonferroni corrected:
+Three secondary tests were specified in advance as a family, and Holm-Bonferroni
+adjusted *p*-values are reported for them:
 
-- Year trend in the adjusted gap: +0.13 pp/year (SE 0.18), *t* = +0.73, *p* = .464
-- Moderation by investor share: -0.49 pp per 10-point rise, *t* = -0.86, *p* = .392
-- Stated denial reasons differ by race: chi-square(8, *N* = 8,152) = 131.06,
+- The year trend in the adjusted gap was +0.13 pp per year (SE 0.18), *t* = +0.73,
+  *p* = .464
+- Moderation by investor share was -0.49 pp per ten-point rise in investor share,
+  *t* = -0.86, *p* = .392
+- Stated denial reasons differed by applicant race, chi-square(8, *N* = 8,152) = 131.06,
   *p* < .001, Cramer's *V* = 0.127
 
-After correction the denial-reason test survives; the other two do not (both
-*p* = .783). The single primary test is reported uncorrected.
+After correction, the denial-reason test remained significant, with an adjusted *p* of
+5.1 x 10^-24, while the year-trend test and the investor-moderation test did not, both
+with an adjusted *p* of .783. The single primary test is reported uncorrected, because
+it does not belong to this family.
 
 ---
 
 ## Obtaining the data
 
-The raw HMDA files are **not in this repository**. They are public, freely
+The raw HMDA files are not included in this repository. They are public, freely
 redownloadable, and roughly 178 MB in total.
 
 **Source:** FFIEC HMDA Data Browser, https://ffiec.cfpb.gov/data-browser
 **Original download:** October 4, 2026
-**Scope:** Delaware, 2018-2024, seven annual files, 464,579 records, 99 fields
+**Scope:** Delaware, 2018 to 2024, seven annual files, 464,579 records, 99 fields
 
-Download one Loan/Application Register CSV per year for Delaware and place all seven
-in the repository root.
+Download one Loan/Application Register CSV per year for Delaware, and place all seven in
+the repository root.
 
 ### Filenames the scripts expect
 
-The two scripts that read the raw registers do **not** accept the same patterns, so
-this matters:
+The two scripts that read the raw registers do not accept the same filename patterns, so
+this distinction matters:
 
-| Script         | Accepted filename patterns                                                      |
-| -------------- | ------------------------------------------------------------------------------- |
-| `hmda.py`      | `state_DE*.csv` **only**                                                        |
-| `loanlevel.py` | `state_DE*.csv`, `20[0-9][0-9].csv`, `hmda_DE_*.csv`, `*DE*20[0-9][0-9]*.csv`   |
+| Script         | Accepted filename patterns                                                    |
+| -------------- | ----------------------------------------------------------------------------- |
+| `hmda.py`      | `state_DE*.csv` only                                                          |
+| `loanlevel.py` | `state_DE*.csv`, `20[0-9][0-9].csv`, `hmda_DE_*.csv`, `*DE*20[0-9][0-9]*.csv` |
 
-The original files were named `state_DE.csv`, `state_DE (1).csv` ... `state_DE (6).csv`
-as the browser delivered them. **Name your downloads to match `state_DE*.csv`** and
-both scripts will find them. If you name them `2018.csv` ... `2024.csv`, `loanlevel.py`
-works but `hmda.py` finds nothing and builds an empty panel.
+The original files were named `state_DE.csv` and `state_DE (1).csv` through
+`state_DE (6).csv`, as the data browser delivered them. Name your downloads to match
+`state_DE*.csv` and both scripts will find them. If they are named `2018.csv` through
+`2024.csv` instead, `loanlevel.py` will still work, but `hmda.py` will find no files at
+all and will build an empty panel.
 
-The year of each record is read from the `activity_year` column inside the file, not
-from the filename, so the ordering of the `(1)` ... `(6)` suffixes does not matter.
+The year of each record is read from the `activity_year` column inside the file rather
+than from the filename, so the order in which the `(1)` through `(6)` suffixes fall does
+not matter.
 
 ---
 
 ## Pipeline
 
-Four scripts, run from the repository root, in this order. Each writes to disk, so the
-analysis regenerates from the raw files with no manual steps.
+There are four scripts, which are run from the repository root in the following order.
+Each one writes its results to disk, so the analysis regenerates from the raw files
+without any manual steps in between.
 
 ```bash
 python3 -m venv hmda_env
 ./hmda_env/bin/python -m pip install -r requirements.txt
 
 ./hmda_env/bin/python hmda.py .           # 1. build the tract-year panel
-./hmda_env/bin/python run_analysis.py     # 2. Stage 1 models
-./hmda_env/bin/python loanlevel.py .      # 3. Stage 2 models
+./hmda_env/bin/python run_analysis.py     # 2. stage 1 models
+./hmda_env/bin/python loanlevel.py .      # 3. stage 2 models
 ./hmda_env/bin/python figures_apa.py .    # 4. figures
 ```
 
-| # | Script           | Reads                          | Writes                                                               |
-| - | ---------------- | ------------------------------ | -------------------------------------------------------------------- |
-| 1 | `hmda.py`        | raw annual HMDA CSVs           | `hmda_output/tract_year_panel.csv`, `panel_sample.csv`, `filtering_log.txt` |
-| 2 | `run_analysis.py`| the panel                      | `model_results.csv`, `analysis_output.txt`, `gap_by_year.csv`, `supplementary_output.txt` |
-| 3 | `loanlevel.py`   | raw annual HMDA CSVs           | `loanlevel_output/table_*.csv`, `loanlevel_output/loanlevel_output.txt` |
-| 4 | `figures_apa.py` | the panel + `loanlevel_output/`| `figures/*.png`                                                      |
+| # | Script            | Reads                           | Writes                                                                                   |
+| - | ----------------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
+| 1 | `hmda.py`         | raw annual HMDA CSVs            | `hmda_output/tract_year_panel.csv`, `panel_sample.csv`, `filtering_log.txt`               |
+| 2 | `run_analysis.py` | the panel                       | `model_results.csv`, `analysis_output.txt`, `gap_by_year.csv`, `supplementary_output.txt` |
+| 3 | `loanlevel.py`    | raw annual HMDA CSVs            | `loanlevel_output/table_*.csv`, `loanlevel_output/loanlevel_output.txt`                   |
+| 4 | `figures_apa.py`  | the panel and `loanlevel_output/` | `figures/*.png`                                                                        |
 
-`run_analysis.py` resolves `model_results.csv` relative to the working directory, so
-run it from the repository root. It takes an optional path to the panel as its first
-argument.
+The four outputs listed for `run_analysis.py` were confirmed by running the script and
+listing what appeared, rather than taken from documentation. `model_results.csv` and
+`analysis_output.txt` are written at lines 212 and 213, and `gap_by_year.csv` and
+`supplementary_output.txt` at lines 275 and 324. The script writes nothing else, and in
+particular it writes no figures.
 
-`loanlevel.py` reads the raw registers directly rather than the panel, because the
-application-level models need per-application fields the panel aggregates away.
+`run_analysis.py` resolves `model_results.csv` relative to the working directory, so it
+should be run from the repository root. It accepts an optional path to the panel as its
+first argument.
+
+`loanlevel.py` reads the raw registers directly rather than reading the panel, because
+the application-level models require per-application fields that the panel aggregates
+away.
 
 ### Figures
 
-`figures_apa.py` writes filenames matching the paper's figure numbers:
+`figures_apa.py` writes filenames that match the figure numbers used in the paper:
 
 ```
 fig1_investor_share.png        investor share by year
 fig2_denial_by_race.png        denial rate by race by year
-fig3_specification_curve.png   race coefficient across M1-M8
-fig4_investor_vs_denial.png    investor share vs denial rate (tract-years)
+fig3_specification_curve.png   race coefficient across M1 to M8
+fig4_investor_vs_denial.png    investor share against denial rate, by tract-year
 fig5_gap_by_year.png           unadjusted and adjusted gap by year
 fig6_denial_reasons.png        stated denial reason by race
-figE1_terciles.png             denial rate by investor-share tercile (appendix)
+figE1_terciles.png             denial rate by investor-share tercile, appendix
 ```
 
 ---
 
 ## Methodological notes
 
-The parts a reader would most want to verify:
+These are the choices a reader would most reasonably want to check, and the reasoning
+behind each one:
 
-- **Two-way fixed-effect absorption** by alternating projections (Gauss-Seidel),
-  written by hand in `loanlevel.py` (`absorb`).
-- **Cluster-robust (CR1) standard errors**, also hand-written (`ols_cluster`),
-  validated against `statsmodels` to six decimal places on both coefficients and
-  standard errors.
-- **Origination-only variables are deliberately excluded** from the control set:
-  interest rate, rate spread, total loan costs, loan term. Conditioning on them would
-  be conditioning on the outcome and would bias the race coefficient.
-- **Investor share is computed before the sample filters are applied**, because the
-  filters restrict to owner-occupants and would otherwise zero out the numerator.
-- **Minimum detectable effect** computed at 80% power, so the null can be reported as
-  informative rather than merely undetected.
-- **Holm-Bonferroni correction** applied to the pre-specified family of three secondary
-  tests; the single primary test is reported uncorrected.
-- HMDA debt-to-income and loan-to-value arrive in bands, and are exempt for some small
-  institutions. Those are modelled as their own categories rather than dropped.
+- Two-way fixed effects are absorbed by alternating projections, following a
+  Gauss-Seidel scheme, which is implemented by hand in `loanlevel.py` as `absorb`.
+- Cluster-robust standard errors of the CR1 form are also implemented by hand, as
+  `ols_cluster`, and they were validated against `statsmodels` to six decimal places on
+  both the coefficients and the standard errors.
+- Unlike other studies, variables relating to originated loans, such as the interest
+  rate, the rate spread, the total loan costs, and the loan term, were excluded from the
+  control set, because these variables condition on the outcome and would therefore bias
+  the estimated race coefficient.
+- Investor share is computed before the sample filters are applied, because those filters
+  restrict the sample to owner-occupants, and applying them first would zero out the
+  numerator of the share.
+- A minimum detectable effect was computed at 80% power, so that a null result could be
+  reported as informative rather than merely undetected.
+- A Holm-Bonferroni correction was applied to the pre-specified family of three secondary
+  tests, while the single primary test is reported uncorrected.
+- Debt-to-income and loan-to-value are reported in bands in HMDA, and are exempt for some
+  smaller institutions, so they are modelled as categories of their own rather than being
+  dropped.
 
 ---
 
 ## Committed outputs
 
-Derived outputs are small and are included so results can be checked without
-rebuilding from 178 MB of raw data:
+The derived outputs are small, and they are included so that the results can be checked
+without first rebuilding the panel from 178 MB of raw data:
 
-- `hmda_output/tract_year_panel.csv` - the Stage 1 panel, 1,634 rows
-- `model_results.csv` - the twelve Stage 1 specifications
-- `analysis_output.txt` - Stage 1 transcript
-- `gap_by_year.csv`, `supplementary_output.txt` - Stage 1 secondary analyses, including
-  the minimum-detectable-effect calculation
-- `loanlevel_output/table_*.csv` - seven Stage 2 summary tables
-- `loanlevel_output/loanlevel_output.txt` - full Stage 2 transcript
-- `figures/*.png` - the seven figures
+- `hmda_output/tract_year_panel.csv`, the stage 1 panel, 1,634 rows
+- `model_results.csv`, the twelve stage 1 specifications
+- `analysis_output.txt`, the stage 1 transcript
+- `gap_by_year.csv` and `supplementary_output.txt`, the stage 1 secondary analyses,
+  including the minimum detectable effect calculation
+- `loanlevel_output/table_*.csv`, the seven stage 2 summary tables
+- `loanlevel_output/loanlevel_output.txt`, the full stage 2 transcript
+- `figures/*.png`, the seven figures
 
-### Two provenance notes
+### Two notes on provenance
 
-**The Stage 1 outputs were regenerated.** All four outputs of `run_analysis.py` were
-missing from the working folder when this repository was assembled, so step 2 was
-re-run to produce them. Nothing was overwritten, as all four were absent beforehand.
-The regenerated result reproduces the published paper exactly:
+The stage 1 outputs were regenerated. All four outputs of `run_analysis.py` were missing
+from the working folder when this repository was assembled, so step 2 was run again in
+order to produce them. Nothing was overwritten in the process, because all four files
+were absent beforehand. The regenerated result reproduces the published one:
 
-| Quantity                  | Regenerated  | Paper        |
-| ------------------------- | ------------ | ------------ |
-| Beta, investor share      | +0.03196     | +0.032       |
-| SE                        | 0.06099      | 0.061        |
-| *p*                       | .6003        | .600         |
-| Specifications            | 12           | 12           |
-| *p* range across specs    | .188 - .978  | .188 - .978  |
-| Minimum detectable effect | 0.17077      | 0.171        |
+| Quantity                          | Regenerated | Paper       |
+| --------------------------------- | ----------- | ----------- |
+| Coefficient on investor share     | +0.03196    | +0.032      |
+| Standard error                    | 0.06099     | 0.061       |
+| *p*-value                         | .6003       | .600        |
+| Specifications                    | 12          | 12          |
+| Range of *p* across specifications| .188 to .978| .188 to .978|
+| Minimum detectable effect         | 0.17077     | 0.171       |
 
-**`loanlevel_output/loanlevel_output.txt` was produced by an earlier revision of
-`loanlevel.py`.** That revision contained a `[13] FIGURES` step which has since been
-removed, so the committed transcript carries a `[13] FIGURES` section the current
-script will not emit, and three log lines whose wording was later edited. The
-difference was verified to be confined to figure drawing and prose: the seven
-`table_*.csv` files match the current script's output structure exactly, and every
-value in them matches the published paper. No model, filter, or statistic differs.
-Re-running step 3 reproduces the numbers and a transcript without the `[13]` block.
+The committed stage 2 transcript was produced by an earlier revision of `loanlevel.py`.
+That revision contained a figure-drawing step, numbered 13, which has since been removed
+from the script, so the committed transcript carries a `[13] FIGURES` section that the
+current script will not emit, along with three log lines whose wording was later edited.
+The difference was confirmed to be confined to figure drawing and to prose, by comparing
+the current script against the earlier revision recovered from a dated backup. The seven
+`table_*.csv` files match the output structure of the current script, including the
+fourteen-row layout of `table_descriptives.csv`, and every value in them matches the
+published paper, so no model, filter, or statistic differs between the two revisions.
 
 ---
 
 ## License
 
-Everything in this repository is released under the MIT License: the four pipeline
-scripts, the derived data files (`tract_year_panel.csv`, the `table_*.csv` summaries,
-the output transcript) and the figures. See `LICENSE`.
+Everything in this repository is released under the MIT License, which covers the four
+pipeline scripts, the derived data files, and the figures. See `LICENSE`.
 
 The underlying HMDA Loan/Application Register is a public United States government
-dataset distributed by the FFIEC. It is not redistributed here; see "Obtaining the
-data" above.
+dataset distributed by the FFIEC. It is not redistributed here, and the section on
+obtaining the data describes how to download it.
