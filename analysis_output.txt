@@ -1,0 +1,188 @@
+==============================================================================
+STATISTICAL ANALYSIS — INVESTOR ACTIVITY AND OWNER-OCCUPANT LENDING
+Delaware census tracts, 2018-2024
+==============================================================================
+
+
+[1] DESCRIPTIVE STATISTICS
+------------------------------------------------------------------------------
+                       count      mean       std  min      25%      50%       75%     max  missing
+investor_share        1630.0    0.0825    0.1273  0.0   0.0175   0.0417    0.0894     1.0        4
+oo_denial_rate        1622.0    0.0807    0.0777  0.0   0.0380   0.0645    0.1000     1.0       12
+oo_black_denial_rate  1482.0    0.1465    0.1838  0.0   0.0000   0.1000    0.2000     1.0      152
+oo_white_denial_rate  1610.0    0.0785    0.0939  0.0   0.0233   0.0576    0.1036     1.0       24
+denial_gap            1475.0    0.0686    0.1840 -1.0  -0.0357   0.0311    0.1370     1.0      159
+total_apps            1634.0  113.1922  105.8248  0.0  52.0000  86.0000  138.0000  1149.0        0
+inv                   1634.0    5.8562    6.1337  0.0   2.0000   4.0000    8.0000    56.0        0
+oo                    1634.0  107.3360  104.0298  0.0  47.0000  81.0000  131.7500  1136.0        0
+
+Tract-years by vintage:
+                 n  tracts
+tract_vintage             
+2010           868     226
+2020           766     256
+
+Lagged investor share available for 1,152 of 1,634 tract-years
+(lag suppressed across the 2021->2022 census tract boundary change)
+
+
+[2] PRIMARY HYPOTHESIS
+------------------------------------------------------------------------------
+H0: tract investor loan share has NO association with owner-occupant
+    denial rate, controlling for tract and year fixed effects.
+H1: there is an association.
+Model: OLS with tract FE + year FE, SE clustered by tract.
+
+2.1  Contemporaneous investor share — FULL SAMPLE
+  n = 1,614 tract-years   tracts = 293
+  beta = +0.03196   SE = 0.06099   t = +0.524   p = 0.6003
+  95% CI = [-0.08758, +0.15149]
+  within R2 = 0.6614
+  --> FAIL TO REJECT null (p >= .05)
+
+2.2  LAGGED investor share — full sample
+  n = 1,147 tract-years   tracts = 293
+  beta = -0.02090   SE = 0.06154   t = -0.340   p = 0.7341
+  95% CI = [-0.14152, +0.09972]
+  within R2 = 0.6932
+  --> FAIL TO REJECT null (p >= .05)
+
+
+[3] ROBUSTNESS TO SPARSITY
+------------------------------------------------------------------------------
+52.6% of tract-years have <5 investor loans, making investor share noisy.
+Re-running the primary model on progressively cleaner subsamples.
+
+3.1  Tract-years with >= 20 total applications
+  n = 1,547 tract-years   tracts = 287
+  beta = -0.01257   SE = 0.05484   t = -0.229   p = 0.8187
+  95% CI = [-0.12006, +0.09492]
+  within R2 = 0.7175
+  --> FAIL TO REJECT null (p >= .05)
+
+3.2  Tract-years with >= 50 total applications
+  n = 1,249 tract-years   tracts = 245
+  beta = -0.01683   SE = 0.03852   t = -0.437   p = 0.6622
+  95% CI = [-0.09233, +0.05867]
+  within R2 = 0.7656
+  --> FAIL TO REJECT null (p >= .05)
+
+3.3  Tract-years with >= 5 investor loans
+  n = 731 tract-years   tracts = 182
+  beta = +0.01310   SE = 0.08495   t = +0.154   p = 0.8774
+  95% CI = [-0.15340, +0.17961]
+  within R2 = 0.5994
+  --> FAIL TO REJECT null (p >= .05)
+
+3.4  Weighted by owner-occupant application count
+  n = 1,614 tract-years   tracts = 293
+  beta = +0.00354   SE = 0.03491   t = +0.102   p = 0.9191
+  95% CI = [-0.06488, +0.07197]
+  within R2 = 0.7744
+  --> FAIL TO REJECT null (p >= .05)
+
+
+[4] SPLIT BY CENSUS TRACT VINTAGE
+------------------------------------------------------------------------------
+Boundaries changed between 2021 and 2022; running each regime separately.
+
+4.1  2018-2021 (2010 tract boundaries)
+  n = 852 tract-years   tracts = 213
+  beta = +0.00603   SE = 0.07372   t = +0.082   p = 0.9348
+  95% CI = [-0.13845, +0.15052]
+  within R2 = 0.6627
+  --> FAIL TO REJECT null (p >= .05)
+
+4.2  2022-2024 (2020 tract boundaries)
+  n = 762 tract-years   tracts = 254
+  beta = +0.11193   SE = 0.08499   t = +1.317   p = 0.1878
+  95% CI = [-0.05465, +0.27850]
+  within R2 = 0.7601
+  --> FAIL TO REJECT null (p >= .05)
+
+
+[5] SECONDARY HYPOTHESIS — RACIAL DENIAL GAP
+------------------------------------------------------------------------------
+H0: investor share has NO association with the Black-white
+    owner-occupant denial gap.
+
+5.1  Denial gap — full sample
+  n = 1,464 tract-years   tracts = 275
+  beta = -0.08216   SE = 0.17348   t = -0.474   p = 0.6358
+  95% CI = [-0.42218, +0.25787]
+  within R2 = 0.3152
+  --> FAIL TO REJECT null (p >= .05)
+
+5.2  Denial gap — tracts with >= 10 Black OO applicants
+  n = 778 tract-years   tracts = 163
+  beta = -0.05725   SE = 0.17899   t = -0.320   p = 0.7491
+  95% CI = [-0.40806, +0.29356]
+  within R2 = 0.3567
+  --> FAIL TO REJECT null (p >= .05)
+
+5.3  Black OO denial rate
+  n = 1,470 tract-years   tracts = 276
+  beta = -0.00356   SE = 0.12990   t = -0.027   p = 0.9782
+  95% CI = [-0.25815, +0.25104]
+  within R2 = 0.4050
+  --> FAIL TO REJECT null (p >= .05)
+
+5.4  White OO denial rate
+  n = 1,606 tract-years   tracts = 292
+  beta = +0.06897   SE = 0.07756   t = +0.889   p = 0.3738
+  95% CI = [-0.08304, +0.22098]
+  within R2 = 0.4700
+  --> FAIL TO REJECT null (p >= .05)
+
+
+[6] CHI-SQUARE TEST OF INDEPENDENCE
+------------------------------------------------------------------------------
+Categorical test: is owner-occupant denial independent of whether a
+tract-year is high or low investor share (split at the median)?
+
+Median investor share = 0.0417
+
+Group                     Denied  Approved/other     Total     Rate
+High investor share        5,149          61,556    66,705   0.0772
+Low investor share         9,468          99,214   108,682   0.0871
+
+chi2 = 53.178   df = 1   p = 3.046e-13   N = 175,387
+Cramer's V = 0.0174  (effect size; <0.1 = negligible)
+--> REJECT null
+
+
+[6b] CHI-SQUARE — INVESTOR SHARE TERCILES
+
+Tercile         Denied       Total   Denial rate
+Low              6,583      73,716        0.0893
+Medium           5,113      64,603        0.0791
+High             2,921      37,068        0.0788
+
+chi2 = 59.179   df = 2   p = 1.411e-13
+Cramer's V = 0.0184
+--> REJECT null
+
+
+[7] SIMPLE CORRELATIONS (no fixed effects)
+------------------------------------------------------------------------------
+oo_denial_rate           Pearson r = -0.0109 (p=0.6605)   Spearman rho = -0.0561 (p=0.0238)   n=1,622
+denial_gap               Pearson r = -0.0185 (p=0.4786)   Spearman rho = -0.0343 (p=0.1882)   n=1,475
+oo_black_denial_rate     Pearson r = -0.0122 (p=0.6395)   Spearman rho = -0.0637 (p=0.0142)   n=1,482
+oo_white_denial_rate     Pearson r = +0.0118 (p=0.6350)   Spearman rho = -0.1190 (p=0.0000)   n=1,610
+
+
+[8] SUMMARY OF ALL MODELS
+------------------------------------------------------------------------------
+Model                                                     n       beta        p  sig
+2.1  Contemporaneous investor share — FULL SAMPLE     1,614   +0.03196   0.6003  n.s.
+2.2  LAGGED investor share — full sample              1,147   -0.02090   0.7341  n.s.
+3.1  Tract-years with >= 20 total applications        1,547   -0.01257   0.8187  n.s.
+3.2  Tract-years with >= 50 total applications        1,249   -0.01683   0.6622  n.s.
+3.3  Tract-years with >= 5 investor loans               731   +0.01310   0.8774  n.s.
+3.4  Weighted by owner-occupant application count     1,614   +0.00354   0.9191  n.s.
+4.1  2018-2021 (2010 tract boundaries)                  852   +0.00603   0.9348  n.s.
+4.2  2022-2024 (2020 tract boundaries)                  762   +0.11193   0.1878  n.s.
+5.1  Denial gap — full sample                         1,464   -0.08216   0.6358  n.s.
+5.2  Denial gap — tracts with >= 10 Black OO applica    778   -0.05725   0.7491  n.s.
+5.3  Black OO denial rate                             1,470   -0.00356   0.9782  n.s.
+5.4  White OO denial rate                             1,606   +0.06897   0.3738  n.s.

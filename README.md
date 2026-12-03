@@ -22,6 +22,9 @@ Loan-level records are aggregated to a census tract-by-year panel of **1,634
 tract-years across 307 tracts**. The question: does a higher *investor share* of home
 purchase applications in a neighborhood predict a higher *owner-occupant denial rate*?
 
+The primary specification estimates on 1,614 of those tract-years across 293 tracts,
+after dropping rows with incomplete covariates.
+
 **No association.** Beta = +0.032 (SE = 0.061), *p* = .600. Twelve specifications
 varying lag structure, minimum application count, minimum investor count, weighting
 and census boundary vintage give *p* from .188 to .978.
@@ -188,17 +191,29 @@ Derived outputs are small and are included so results can be checked without
 rebuilding from 178 MB of raw data:
 
 - `hmda_output/tract_year_panel.csv` - the Stage 1 panel, 1,634 rows
+- `model_results.csv` - the twelve Stage 1 specifications
+- `analysis_output.txt` - Stage 1 transcript
+- `gap_by_year.csv`, `supplementary_output.txt` - Stage 1 secondary analyses, including
+  the minimum-detectable-effect calculation
 - `loanlevel_output/table_*.csv` - seven Stage 2 summary tables
 - `loanlevel_output/loanlevel_output.txt` - full Stage 2 transcript
 - `figures/*.png` - the seven figures
 
 ### Two provenance notes
 
-**`model_results.csv` and `analysis_output.txt` are not in the repository.** These are
-Stage 1 outputs of `run_analysis.py`. They were not present in the working folder when
-this repository was assembled and were deliberately not regenerated, because
-regenerating an output of a submitted paper is the author's call, not the packager's.
-Running step 2 recreates them.
+**The Stage 1 outputs were regenerated.** All four outputs of `run_analysis.py` were
+missing from the working folder when this repository was assembled, so step 2 was
+re-run to produce them. Nothing was overwritten, as all four were absent beforehand.
+The regenerated result reproduces the published paper exactly:
+
+| Quantity                  | Regenerated  | Paper        |
+| ------------------------- | ------------ | ------------ |
+| Beta, investor share      | +0.03196     | +0.032       |
+| SE                        | 0.06099      | 0.061        |
+| *p*                       | .6003        | .600         |
+| Specifications            | 12           | 12           |
+| *p* range across specs    | .188 - .978  | .188 - .978  |
+| Minimum detectable effect | 0.17077      | 0.171        |
 
 **`loanlevel_output/loanlevel_output.txt` was produced by an earlier revision of
 `loanlevel.py`.** That revision contained a `[13] FIGURES` step which has since been

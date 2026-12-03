@@ -1,0 +1,67 @@
+==============================================================================
+SUPPLEMENTARY ANALYSIS — LOOKING FOR REAL EFFECTS IN THE PANEL
+==============================================================================
+
+
+[A] RACIAL DISPARITY IN OWNER-OCCUPANT DENIAL (statewide, pooled)
+------------------------------------------------------------------------------
+Group           Applications   Denials   Denial rate
+Black                 28,542     4,058        0.1422
+White                 85,944     6,784        0.0789
+
+Gap = +0.0632  (+6.32 percentage points)
+Relative risk = 1.801x
+
+chi2 = 998.80   df = 1   p = 3.268e-219   N = 114,486
+Cramer's V = 0.0934
+--> REJECT null: denial is NOT independent of race
+
+Two-proportion z-test:  z = 31.616   p = 0.000e+00
+95% CI for gap = [+0.0588, +0.0677]
+
+
+[B] RACIAL DENIAL GAP BY YEAR
+------------------------------------------------------------------------------
+Year     Black rate  White rate   Gap (pp)  Black apps  White apps
+2018         0.1366      0.0797       5.69       3,756      12,958
+2019         0.1234      0.0659       5.75       3,955      13,494
+2020         0.1251      0.0791       4.60       4,708      15,194
+2021         0.1220      0.0727       4.93       5,140      14,278
+2022         0.1558      0.0867       6.91       4,378      11,817
+2023         0.1786      0.0908       8.79       3,398       9,187
+2024         0.1721      0.0847       8.74       3,207       9,016
+
+
+[C] IS THE RISE IN INVESTOR SHARE STATISTICALLY SIGNIFICANT?
+------------------------------------------------------------------------------
+Tract fixed-effects regression of investor share on year.
+  beta (per year) = +0.00312   SE = 0.00085   p = 2.6574e-04
+  95% CI = [+0.00144, +0.00479]
+  Over 7 years that is +1.87 percentage points
+  --> REJECT null: investor share IS trending
+
+
+[D] WHAT DOES PREDICT OWNER-OCCUPANT DENIAL RATE?
+------------------------------------------------------------------------------
+Cross-sectional model with year FE (no tract FE, so tract traits can enter).
+
+  n = 1,622   R2 = 0.0725
+
+Variable                                          beta         SE         p  sig
+investor_share                               +0.004550   0.027400    0.8681  n.s.
+tract_minority_population_percent            -0.000251   0.000187    0.1792  n.s.
+tract_to_msa_income_percentage               -0.000496   0.000149    0.0008  ***
+tract_median_age_of_housing_units            -0.000820   0.000170    0.0000  ***
+
+
+[E] POWER: WHAT EFFECT SIZE COULD THIS DESIGN HAVE DETECTED?
+------------------------------------------------------------------------------
+Primary model SE on investor share = 0.06099
+Minimum detectable effect (80% power, alpha=.05) ~ 0.17077
+
+Interpretation: a 10-percentage-point rise in investor share would have to
+move the owner-occupant denial rate by at least 1.708 pp to be detected.
+The observed estimate was +0.320 pp — far below that threshold.
+
+The null is therefore informative: it rules out large effects,
+not merely a failure to find one.
