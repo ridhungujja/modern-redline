@@ -274,6 +274,7 @@ save(fig, "6", "denial_reasons")
 
 # --- Figure 7: raw vs adjusted gap by year ----------------------------
 Y = load("table_gap_by_year.csv")
+tsl, tic, tr, tp, tse = stats.linregress(Y.year, Y.adj_pp)
 
 fig, ax = plt.subplots(figsize=(6.2, 3.9))
 ax.plot(Y.year, Y.raw_pp, color=DARK, lw=2, marker="o", ms=6,

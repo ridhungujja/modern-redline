@@ -38,7 +38,7 @@ models, which are section 6, are printed by:
 sed -n '/^\[6\]/,/^\[7\]/p' loanlevel_output/loanlevel_output.txt
 ```
 
-The twelve stage 1 specifications, which together constitute the null result, are in
+The 12 stage 1 specifications, which together constitute the null result, are in
 `model_results.csv`, and the following prints each specification alongside its
 coefficient, standard error and *p*-value:
 
@@ -125,7 +125,7 @@ because it reports the count dropped at each stage and the per-year totals.
 ./hmda_env/bin/python run_analysis.py
 ```
 
-This reads the panel and writes `model_results.csv`, which holds the twelve
+This reads the panel and writes `model_results.csv`, which holds the 12
 specifications, and `analysis_output.txt`, which is the transcript. It also writes
 `gap_by_year.csv` and `supplementary_output.txt`, the latter of which contains the power
 calculation and the minimum detectable effect. The script resolves these paths relative

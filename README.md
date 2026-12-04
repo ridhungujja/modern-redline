@@ -28,7 +28,7 @@ with a higher denial rate among owner-occupant applicants in that same neighborh
 
 No such association was found. The estimated coefficient on investor share was +0.032,
 with a standard error of 0.061 and a *p*-value of .600. This relationship was checked
-again across twelve specifications, which varied the lag structure, the minimum
+again across 12 specifications, which varied the lag structure, the minimum
 application count, the minimum investor count, the weighting scheme, and the census
 boundary vintage, and all of them yielded the same non-result, with *p*-values ranging
 between .188 and .978.
@@ -240,7 +240,7 @@ The derived outputs are small, and they are included so that the results can be 
 without first rebuilding the panel from 178 MB of raw data:
 
 - `hmda_output/tract_year_panel.csv`, the stage 1 panel, 1,634 rows
-- `model_results.csv`, the twelve stage 1 specifications
+- `model_results.csv`, the 12 stage 1 specifications
 - `analysis_output.txt`, the stage 1 transcript
 - `gap_by_year.csv` and `supplementary_output.txt`, the stage 1 secondary analyses,
   including the minimum detectable effect calculation
