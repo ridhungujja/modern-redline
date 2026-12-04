@@ -25,7 +25,7 @@ manuscript:
     fig4_investor_vs_denial.png     investor share vs denial rate
     fig5_gap_by_year.png            unadjusted and adjusted gap by year
     fig6_denial_reasons.png         stated denial reason by race
-    figE1_terciles.png              denial rate by investor-share tercile
+    figA1_terciles.png              denial rate by investor-share tercile
 
 Requires:  python3 -m pip install matplotlib pandas numpy scipy
 """
@@ -213,7 +213,7 @@ ax.set_ylabel("Denial rate (%)")
 ax.legend(frameon=False, ncol=3, loc="upper center",
           bbox_to_anchor=(0.5, -0.20))
 ax.set_ylim(0, max(g["b"]) + 4)
-save(fig, "E1", "terciles")
+save(fig, "A1", "terciles")
 
 # --- Figure 5: specification curve ------------------------------------
 M = load("table_models.csv")

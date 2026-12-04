@@ -6,9 +6,9 @@ Council (FFIEC) Home Mortgage Disclosure Act (HMDA) Loan/Application Register.
 
 **Author:** Ridhun Gujja, Charter School of Wilmington
 
-This repository contains the code and the derived outputs. The manuscript itself is
-posted on SSRN rather than here, so that there is one canonical location for the paper
-and one for the code.
+This repository contains the code and the derived outputs. The manuscript is
+distributed separately rather than included here, so that there is one canonical
+location for the paper and one for the code.
 
 A step-by-step walkthrough is in **[REPLICATION.md](REPLICATION.md)**, which covers
 inspecting the committed results without downloading anything, setting up the
@@ -243,7 +243,7 @@ fig3_specification_curve.png   race coefficient across M1 to M8
 fig4_investor_vs_denial.png    investor share against denial rate, by tract-year
 fig5_gap_by_year.png           unadjusted and adjusted gap by year
 fig6_denial_reasons.png        stated denial reason by race
-figE1_terciles.png             denial rate by investor-share tercile, appendix
+figA1_terciles.png             denial rate by investor-share tercile, appendix
 ```
 
 ---
