@@ -6,9 +6,6 @@ Council (FFIEC) Home Mortgage Disclosure Act (HMDA) Loan/Application Register.
 
 **Author:** Ridhun Gujja, Charter School of Wilmington
 
-`**Paper:** [SSRN working paper](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=PLACEHOLDER)`
-`<- replace PLACEHOLDER with the SSRN abstract ID once the posting is live`
-
 This repository contains the code and the derived outputs. The manuscript itself is
 posted on SSRN rather than here, so that there is one canonical location for the paper
 and one for the code.
