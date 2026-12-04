@@ -63,7 +63,7 @@ denial was present.
 
 The unadjusted gap was 8.19 percentage points, with a 95% confidence interval of
 [7.62, 8.77] and a relative risk of 1.94. A chi-square test of independence on denial
-status by applicant race returned chi-square(1, *N* = 76,921) = 1,014.34 with Cramer's
+status by applicant race returned chi-square(1, *N* = 76,921) = 1,014.34 with Cramér's
 *V* = 0.115, and 1,013.49 under the Yates correction.
 
 Eight hierarchical linear probability models were then estimated, with standard errors
@@ -110,53 +110,12 @@ adjusted *p*-values are reported for them:
 - Moderation by investor share was -0.49 pp per ten-point rise in investor share,
   *t* = -0.86, *p* = .392
 - Stated denial reasons differed by applicant race, chi-square(8, *N* = 8,152) = 131.06,
-  *p* < .001, Cramer's *V* = 0.127
+  *p* < .001, Cramér's *V* = 0.127
 
 After correction, the denial-reason test remained significant, with an adjusted *p* of
 5.1 x 10^-24, while the year-trend test and the investor-moderation test did not, both
 with an adjusted *p* of .783. The single primary test is reported uncorrected, because
 it does not belong to this family.
-
-### Two trend tests, which should not be confused
-
-The paper reports a trend in the adjusted gap in two different ways. These are two
-separate tests rather than one test reported inconsistently, and the distinction matters
-for how each should be read.
-
-The H2 test listed above is the pre-specified one. It interacts race with a linear year
-term inside the pooled tract fixed-effects model, across all 76,921 applications with
-297 clusters, and it returns a change of +0.1296 pp per year with a standard error of
-0.1769, giving *t* = +0.73 and *p* = .4639. It is reported in section `[9]` of
-`loanlevel_output/loanlevel_output.txt`, and it is the test that enters the corrected
-family above.
-
-The notes to Table 5 and Figure 5 in the paper report a second and purely descriptive
-test, which fits an unweighted ordinary least squares line to the seven year-specific
-adjusted estimates, treating each year as a single observation and leaving five degrees
-of freedom. That returns a slope of +0.3172 pp per year with a standard error of 0.3022,
-giving *t* = +1.0495 and *p* = .3420. It summarises the plotted series rather than
-testing a hypothesis, and it is not a member of the corrected family.
-
-The descriptive statistic is computed at line 277 of `figures_apa.py`, where the value is
-no longer used, because the source notes it once labelled were removed from the figure
-images. It is therefore absent from every committed output file, and it can be reproduced
-from the committed table directly:
-
-```python
-import csv
-from scipy import stats
-rows = list(csv.DictReader(open("loanlevel_output/table_gap_by_year.csv")))
-print(stats.linregress([int(r["year"]) for r in rows],
-                       [float(r["adj_pp"]) for r in rows]))
-# slope +0.3172, stderr 0.3022, t +1.0495, df 5, p .3420, r .425
-```
-
-The gap between the two slopes is a matter of weighting. The seven-point fit gives 2024,
-which has a standard error of 1.28 and 8,382 applications, the same weight as 2020, which
-has a standard error of 0.71 and 13,071 applications. Weighting those same seven estimates
-by inverse variance instead returns a slope of +0.2650 and *p* = .478, which is close to
-the pooled interaction test. The unweighted figure is therefore the least conservative of
-the three, and the only one that disregards the precision of each yearly estimate.
 
 ---
 

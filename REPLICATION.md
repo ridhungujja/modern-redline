@@ -201,13 +201,6 @@ git checkout -- loanlevel_output/ figures/ hmda_output/
 
 ## 6. Things worth knowing before you start
 
-The two trend tests reported in the paper are not the same test, and the README explains
-the distinction under "Two trend tests, which should not be confused". The *p* of .464 in
-the body text is the pre-specified interaction estimated on the pooled data, while the
-*p* of .342 in the notes to Table 5 and Figure 5 is an unweighted line fitted to seven
-yearly estimates, and the README gives a four-line snippet that reproduces the latter
-from the committed table.
-
 Public HMDA contains no credit score, which is the governing limitation of the stage 2
 results, and the residual gap should be read as an upper bound on differential treatment
 rather than as a measurement of it.
