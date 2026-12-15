@@ -1,5 +1,7 @@
 # The Modern Redline
 
+[![DOI](https://img.shields.io/badge/DOI-10.2139%2Fssrn.7782518-blue)](https://doi.org/10.2139/ssrn.7782518)
+
 Replication code and derived outputs for a two-stage study of mortgage lending in
 Delaware between 2018 and 2024, using the Federal Financial Institutions Examination
 Council (FFIEC) Home Mortgage Disclosure Act (HMDA) Loan/Application Register.
@@ -9,6 +11,12 @@ Council (FFIEC) Home Mortgage Disclosure Act (HMDA) Loan/Application Register.
 This repository contains the code and the derived outputs. The manuscript is
 distributed separately rather than included here, so that there is one canonical
 location for the paper and one for the code.
+
+**Paper:** https://doi.org/10.2139/ssrn.7782518 (SSRN Abstract ID 7782518)
+
+> Gujja, R. (2026). *The Modern Redline: Investor Mortgage Activity and Racial
+> Disparities in Owner-Occupant Lending Across Delaware Census Tracts.*
+> https://doi.org/10.2139/ssrn.7782518
 
 A step-by-step walkthrough is in **[REPLICATION.md](REPLICATION.md)**, which covers
 inspecting the committed results without downloading anything, setting up the
@@ -113,7 +121,7 @@ adjusted *p*-values are reported for them:
   *p* < .001, Cramér's *V* = 0.127
 
 After correction, the denial-reason test remained significant, with an adjusted *p* of
-5.1 x 10^-24, while the year-trend test and the investor-moderation test did not, both
+< .001, while the year-trend test and the investor-moderation test did not, both
 with an adjusted *p* of .783. The single primary test is reported uncorrected, because
 it does not belong to this family.
 
